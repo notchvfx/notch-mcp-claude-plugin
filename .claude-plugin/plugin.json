@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "notch",
+  "displayName": "Notch",
+  "version": "1.0.0",
+  "description": "Build and edit Notch nodegraphs with Claude. Connects the Notch Builder MCP (local) and the Notch machine-readable manual MCP, with skills for looking up node types and driving Builder.",
+  "author": {
+    "name": "Notch",
+    "url": "https://www.notch.one"
+  },
+  "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://www.notch.one",
+  "repository": "https://github.com/notchvfx/notch-mcp-claude-plugin",
+  "privacyPolicyUrl": "https://www.notch.one/privacy-cookie-policy",
+  "keywords": ["notch", "notch-builder", "vfx", "real-time", "nodegraph", "mcp"],
+  "userConfig": {
+    "builder_mcp_url": {
+      "type": "string",
+      "title": "Notch Builder MCP URL",
+      "description": "Address of the MCP server built into Notch Builder. Change it only if you start Builder with a different MCP port.",
+      "default": "http://localhost:8080/mcp"
+    }
+  }
+}

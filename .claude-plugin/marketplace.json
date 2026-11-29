@@ -1,0 +1,17 @@
+{
+  "name": "notch-plugins",
+  "description": "Claude plugins for Notch.",
+  "owner": {
+    "name": "Notch",
+    "url": "https://www.notch.one"
+  },
+  "plugins": [
+    {
+      "name": "notch",
+      "source": "./",
+      "description": "Notch Builder MCP and Notch manual MCP, with skills for building nodegraphs.",
+      "category": "development",
+      "tags": ["notch", "vfx", "mcp"]
+    }
+  ]
+}

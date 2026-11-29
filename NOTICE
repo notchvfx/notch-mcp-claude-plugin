@@ -1,0 +1,23 @@
+Notch plugin for Claude
+Copyright 2026 10Bit FX Limited
+
+10Bit FX Limited is a company registered in England and Wales under company
+number 09727850, with its registered office at 86-90 Paul Street, London,
+EC2A 4NE, UK.
+
+This product is licensed under the Apache License, Version 2.0. See the
+LICENSE file for the full terms.
+
+Trademarks
+
+"Notch", "Notch Builder", "NotchRFX", "NotchVFX", "NotchEDU" and the Notch
+logos are trademarks of 10Bit FX Limited. Under Section 6 of the Apache
+License, Version 2.0, the license does not grant permission to use these trade
+names, trademarks, service marks or product names, except as required for
+reasonable and customary use in describing the origin of the work and
+reproducing the content of this NOTICE file.
+
+The official version of this plugin is published by 10Bit FX Limited from
+https://github.com/notchvfx/notch-mcp-claude-plugin. Modified or forked versions are not endorsed by 10Bit FX
+Limited, must not be presented as official, and must follow the trademark
+guidelines in README.md.

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "notch-machine-manual": {
+      "type": "http",
+      "url": "https://m2m-mcp-manual.notch.one"
+    },
+    "notch-builder": {
+      "type": "http",
+      "url": "${user_config.builder_mcp_url}"
+    }
+  }
+}
