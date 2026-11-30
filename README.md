@@ -7,12 +7,29 @@ A Claude plugin to interact with the [Notch](https://www.notch.one) MCP.
 
 Notch MCP can work with many LLMs and LLM Clients. This plugin provides convenience and a starting point for working with Claude and Notch.
 
+## Requirements
+
+- Claude Desktop or Claude Code 2.1 or later, running on your desktop.
+- Notch Builder (alpha branch) running with its MCP server enabled. (Enable in Project Settings)
+
 ## Install
 
 ```sh
 claude plugin marketplace add notchvfx/notch-mcp-claude-plugin
 claude plugin install notch@notch-plugins
 ```
+
+### Configuration
+
+When enabling the plugin you will be prompted for `builder_mcp_url` which is the MCP server address. Simply accept the default: `http://localhost:8080/mcp`
+
+## Using the plugin
+
+Ensure Notch MCP is running either by:
+- Starting Notch -> Project Settings -> Enabling the MCP Server
+- Starting Notch via the `start-new-notch-project` skill, which will open a blank project with MCP enabled.
+
+Run `/mcp` in Claude Code or Cowork to check that `notch-builder` MCP is connected, as it shows as failed until Builder is running. Reconnect it from `/mcp` after you start Builder.
 
 ## Contents
 
@@ -31,22 +48,6 @@ The plugin contains numerous skills:
 | `start-new-notch-project` skill | Finds and launches Notch Builder (RFX, VFX or Education) with `-enablemcp -mcpport 8080`, then waits for the MCP server to come up. |
 | `notch-manual-lookup` skill | Searches the machine-readable manual optimally to discover how to utilise Notch. |
 
-## Requirements
-
-- Claude Code 2.1 or later.
-- Notch Builder running with its MCP server enabled (Either, Project Settings, or from the command line `-enablemcp -mcpport 8080`). The `start-new-notch-project` skill can launch it for you.
-- PowerShell 7 (`pwsh`) for the launch skill's wait script.
-
-## Configuration
-
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `builder_mcp_url` | `http://localhost:8080/mcp` | Address of the MCP server inside Notch Builder. Change it only if you start Builder with a different MCP Port. |
-
-Claude Code asks for plugin settings when the plugin is enabled, and you can change them later in the plugin's settings.
-
-Run `/mcp` in Claude Code to check that both servers are connected. `notch-builder` shows as failed until Builder is running. Reconnect it from `/mcp` after you start Builder.
-
 ## Where it works
 
 The plugin needs to reach Notch Builder on your computer, so use it on the computer where Builder runs.
@@ -59,7 +60,7 @@ The plugin needs to reach Notch Builder on your computer, so use it on the compu
 
 ## Privacy - What this plugin runs and sends
 
-The plugin contains no compiled code and no background processes. It contains only the files listed under [Repository layout](#repository-layout).
+The plugin contains no compiled code and no background processes.
 
 **Network connections**
 
@@ -70,16 +71,6 @@ The plugin contains no compiled code and no background processes. It contains on
 **Data Claude reads**
 
 The `build-in-notch` skill has Claude read (& write to) your open project: project information, compositions, nodes and properties. It also has Claude capture viewport screenshots with `screenshot_viewport`. Like anything else in your conversation, this goes to Anthropic's cloud services as part of the conversation.
-
-**Commands Claude runs on your computer**
-
-Only the `start-new-notch-project` skill runs commands, and only when you ask Claude to start Notch:
-
-1. It searches `C:\Program Files` and `C:\Program Files (x86)` for `NotchRFX.exe`, `NotchVFX.exe` or `NotchEDU.exe`.
-2. It starts the executable you choose with `-enablemcp -mcpport 8080`.
-3. It runs [`wait-for-mcp.ps1`](skills/start-new-notch-project/scripts/wait-for-mcp.ps1), which checks `http://localhost:8080/mcp` every 2 seconds for up to 120 seconds.
-
-Claude Code asks for your permission before running these commands, unless you've already allowed them.
 
 ## License
 
