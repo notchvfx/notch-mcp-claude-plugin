@@ -21,5 +21,15 @@
       "description": "Address of the MCP server built into Notch Builder. Change it only if you start Builder with a different MCP port.",
       "default": "http://localhost:8080/mcp"
     }
+  },
+  "mcpServers": {
+    "notch-machine-manual": {
+      "type": "http",
+      "url": "https://m2m-mcp-manual.notch.one"
+    },
+    "notch-builder": {
+      "type": "http",
+      "url": "${user_config.builder_mcp_url}"
+    }
   }
 }

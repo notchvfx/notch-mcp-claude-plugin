@@ -41,7 +41,7 @@ Launches a Notch Builder executable with the flags required for the local MCP se
 ## Arguments
 
 - `-enablemcp` turns on the MCP server built into Notch Builder.
-- `-mcpport 8080` binds that server to port 8080. This matches the default `builder_mcp_url` setting (`http://localhost:8080/mcp`) that the `notch-builder` MCP client in [.mcp.json](../../.mcp.json) connects to.
+- `-mcpport 8080` binds that server to port 8080. This matches the default `builder_mcp_url` setting (`http://localhost:8080/mcp`) that the `notch-builder` MCP client in [plugin.json](../../.claude-plugin/plugin.json) connects to.
 
 ## After launch
 
