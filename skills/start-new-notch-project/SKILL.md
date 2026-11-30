@@ -32,7 +32,7 @@ Launches a Notch Builder executable with the flags required for the local MCP se
 5. **Wait for the MCP server.** Run the wait script from this skill's folder. It polls `http://localhost:8080/mcp` every 2 seconds and treats any HTTP response as online:
 
    ```powershell
-   pwsh -File "<skill dir>/scripts/wait-for-mcp.ps1" -Port 8080 -TimeoutSeconds 120
+   powershell -NoProfile -ExecutionPolicy Bypass -File "<skill dir>/scripts/wait-for-mcp.ps1" -Port 8080 -TimeoutSeconds 120
    ```
 
    Exit code 0 means the server is online. Exit code 1 means it timed out; tell the user that Notch may still be loading or failed to start.

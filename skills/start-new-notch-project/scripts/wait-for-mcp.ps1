@@ -4,18 +4,29 @@ param(
     [int]$IntervalSeconds = 2
 )
 
+# Works in Windows PowerShell 5.1 (built into Windows) and PowerShell 7.
+
 $url = "http://localhost:$Port/mcp"
 $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
 
 while ((Get-Date) -lt $deadline) {
+    $status = $null
     try {
-        # Any HTTP response (even 4xx/405) means the server is listening; only connection failures retry.
-        $response = Invoke-WebRequest -Uri $url -Method Get -TimeoutSec 5 -SkipHttpErrorCheck -ErrorAction Stop
-        Write-Output "MCP server online at $url (HTTP $($response.StatusCode))"
-        exit 0
+        $response = Invoke-WebRequest -Uri $url -Method Get -TimeoutSec 5 -UseBasicParsing -ErrorAction Stop
+        $status = [int]$response.StatusCode
     } catch {
-        Start-Sleep -Seconds $IntervalSeconds
+        # An HTTP error (even 4xx/405) means the server is listening; only connection failures retry.
+        if ($_.Exception.Response) {
+            $status = [int]$_.Exception.Response.StatusCode
+        }
     }
+
+    if ($null -ne $status) {
+        Write-Output "MCP server online at $url (HTTP $status)"
+        exit 0
+    }
+
+    Start-Sleep -Seconds $IntervalSeconds
 }
 
 Write-Error "MCP server at $url did not respond within $TimeoutSeconds seconds"
