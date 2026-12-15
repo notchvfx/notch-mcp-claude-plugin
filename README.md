@@ -23,6 +23,30 @@ claude plugin install notch@notch-plugins
 
 When enabling the plugin you will be prompted for `builder_mcp_url` which is the MCP server address. Simply accept the default: `http://localhost:8080/mcp`
 
+## Update
+
+### In the Claude desktop app
+
+1. Open **Settings** > **Plugins** and select **Notch**.
+2. Click **Update**.
+
+### Command line
+
+Refresh the marketplace listing, then update the plugin:
+
+```sh
+claude plugin marketplace update notch-plugins
+claude plugin update notch@notch-plugins
+```
+
+### In Claude Code
+
+1. Run `/plugin`.
+2. Go to the **Installed** tab, select `notch`, then choose **Update now**.
+3. Run `/reload-plugins`, or restart Claude, to load the new version.
+
+To get updates automatically, open the **Marketplaces** tab in `/plugin`, select `notch-plugins` and turn on auto-update. It's off by default for marketplaces outside Anthropic's own.
+
 ## Using the plugin
 
 Ensure Notch MCP is running either by:
