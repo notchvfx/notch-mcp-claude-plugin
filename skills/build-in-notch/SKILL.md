@@ -18,12 +18,12 @@ Help turn ideas into visually attractive designs through natural collaborative d
     2. Parent correctly in the node hierarchy
     3. Connect relevant node inputs
     4. Set properties on nodes
-7. **Visual review** - After completing each cluster (and again at the end of the task), call `screenshot_viewport` to capture the currently selected composition as a base64 PNG, then review it against the user's intent. See [Screenshot Review](#screenshot-review) below.
+7. **Visual review** - After completing each cluster (and again at the end of the task), call `screenshot_viewport` to capture the currently selected composition, then review it against the user's intent. See [Screenshot Review](#screenshot-review) below.
 8. **Saving** - Do not save by default, but ask the user if they want to save after completing a large task fully.
 
 ## Screenshot Review
 
-`screenshot_viewport` returns the **currently selected composition's** viewport as a base64 PNG.
+`screenshot_viewport` returns the **currently selected composition's** viewport.
 
 - **Select first** - Call `select_composition` on the target composition before capturing.
 - **Review against intent** - Check the image against the user's request. A blank or black frame usually means the nodes aren't connected to the Root, or there is no camera or lighting.
@@ -40,7 +40,7 @@ Notch scenes are built from systems of interconnected nodes. Each node has three
 
 ### The Root Node
 
-The Root node is the rendering entry point to the scene. Nothing renders unless it is connected to the Root directly or through a chain of parent connections. Every composition is created with a "Root" node and a "Standard Renderer" by default. The Root node's GUID must be retrieved via `list_nodes` — it differs from the composition ID, and parenting will fail silently if you confuse the two.
+The Root node is the rendering entry point to the scene. Nothing renders unless it is connected to the Root directly or through a chain of parent connections. Every new composition is created with a "Root" node. It may or may not also be created with a renderer node (such as a "Standard Renderer"), so check `list_nodes` rather than assuming either way. The composition renders whether or not a renderer node is present. The Root node's GUID must be retrieved via `list_nodes` — it differs from the composition ID, and parenting will fail silently if you confuse the two.
 
 ### System Root Nodes
 
