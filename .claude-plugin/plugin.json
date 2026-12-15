@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "notch",
   "displayName": "Notch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build and edit Notch nodegraphs with Claude. Connects the Notch Builder MCP (local) and the Notch machine-readable manual MCP, with skills for looking up node types and driving Builder.",
   "author": {
     "name": "Notch",
